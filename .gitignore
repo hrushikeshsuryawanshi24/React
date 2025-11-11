@@ -1,0 +1,10 @@
+# Node dependencies
+node_modules/
+
+# Parcel build cache
+.cache/
+.parcel-cache/
+
+# Parcel build output
+dist/
+1-Inception/dist/
