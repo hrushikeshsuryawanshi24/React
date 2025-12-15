@@ -1,0 +1,248 @@
+/* =====================================================
+   GLOBAL RESET (DO NOT REMOVE)
+===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: Arial, "Helvetica Neue", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  color: #02060c;
+}
+
+/* FIX LINK + ₹ SYMBOL ISSUE */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+a:visited {
+  color: inherit;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 30px;
+  border-bottom: 1px solid #ccc;
+  background-color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  width: 100px;
+  object-fit: contain;
+}
+
+.nav-items {
+  padding: 0 20px;
+}
+
+.nav-items > ul {
+  display: flex;
+  list-style: none;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.nav-items > ul > li {
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-items > ul > li:hover {
+  color: #ff7a00;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   FILTER BAR
+===================================================== */
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+}
+
+/* =====================================================
+   RESTAURANT GRID (SWIGGY STYLE)
+===================================================== */
+.res-container {
+  max-width: 1380px;     /* Swiggy is wider */
+  margin: 24px auto 0;
+  padding: 0 8px;        /* MUCH LESS side space */
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: start;
+  gap: 32px;
+}
+
+
+/* =====================================================
+   RESTAURANT CARD
+===================================================== */
+.res-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+
+
+.res-card:hover {
+  transform: scale(0.98);
+}
+
+/* =====================================================
+   CARD IMAGE
+===================================================== */
+.res-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* =====================================================
+   CARD TEXT
+===================================================== */
+.res-card h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 8px 0 2px;
+  color: #02060c;
+}
+
+.res-card h4 {
+  font-size: 13px;   /* slightly smaller */
+  color: #686b78;
+  margin: 1px 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+/* RATING BADGE */
+.res-card h4:nth-of-type(2) {
+  display: inline-block;
+  background: #48c479;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media (max-width: 1200px) {
+  .res-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .res-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .res-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   SHIMMER (PRESERVED)
+===================================================== */
+.shimmer-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.shimmer-card {
+  width: 260px;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.shimmer-image,
+.shimmer-line {
+  background: linear-gradient(90deg, #e9e9e9 25%, #dddddd 50%, #e9e9e9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.shimmer-image {
+  height: 180px;
+  border-radius: 10px;
+}
+
+.shimmer-line {
+  height: 14px;
+  border-radius: 8px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* =====================================================
+   MENU PAGE (UNCHANGED)
+===================================================== */
+.menu-page {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+.menu-category {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+  font-weight: 700;
+  padding: 20px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.menu-item-right img {
+  width: 140px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 12px;
+}
